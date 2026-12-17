@@ -1,0 +1,11 @@
+/* TEAM */
+Site: stavros-mhs
+LinkedIn: https://www.linkedin.com/in/stavros-michailidis/
+GitHub: https://github.com/stavros-mhs/
+
+/* THANKS */
+Palette: Flexoki by Steph Ango
+
+/* SITE */
+Fonts: Noto Sans Mono, Lora
+Built with: plain HTML, CSS and JavaScript

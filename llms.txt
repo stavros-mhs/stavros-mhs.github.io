@@ -1,0 +1,19 @@
+# stavros-mhs
+
+> hello, friend. welcome to my personal website. have fun looking around!
+
+## Pages
+
+- [whoami](https://stavros-mhs.com/#whoami): who I am, what I study and what I work on, what I'm listening to, reading and thinking about, and my hobbies
+- [contact](https://stavros-mhs.com/#contact): CV, LinkedIn, email and GitHub links
+- [skills](https://stavros-mhs.com/#skills): languages, frameworks, tools and concepts
+- [projects](https://stavros-mhs.com/#projects): my projects, each with its repository
+- [Ginny](https://stavros-mhs.com/#ginny): a multi-agent LangChain/LangGraph system that attempts to solve homework the way a student with an LLM naively would (BSc thesis)
+- [Aralloc](https://stavros-mhs.com/#aralloc): a simple arena allocator for C/C++, inspired by the stb libraries
+- [blog](https://stavros-mhs.com/#blog): my posts, newest first, with no fixed schedule
+- [archive](https://stavros-mhs.com/#archive): writing by others that I like
+- [CV.pdf](https://stavros-mhs.com/CV.pdf): my CV, as a PDF
+
+## Blog
+
+No posts yet. Each post will be listed here as a link to its markdown file.

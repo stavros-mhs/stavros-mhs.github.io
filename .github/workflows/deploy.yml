@@ -1,0 +1,74 @@
+# Deploys the site to GitHub Pages on every push to main.
+# The source stays readable on main. Only the published copy has its JS and CSS minified.
+# HTML is published as written, because the terminal reads the page's HTML text.
+# Pages' source must be set to "GitHub Actions" in the repository settings.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Pinned exactly, so a deploy never picks up a new minifier by surprise.
+  ESBUILD_VERSION: 0.28.2
+
+defaults:
+  run:
+    # Explicit bash runs with -eo pipefail, so a failed minify fails the step.
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Copy the site to _site
+        run: |
+          mkdir _site
+          # Tracked files only; git archive leaves out .git.
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github _site/README.md _site/AGENTS.md _site/CLAUDE.md _site/.gitignore
+
+      - name: Minify JS and CSS in place
+        run: |
+          find _site -type f \( -name '*.js' -o -name '*.css' \) -print0 |
+            while IFS= read -r -d '' file; do
+              echo "minify $file"
+              npx --yes "esbuild@${ESBUILD_VERSION}" "$file" \
+                --minify --charset=utf8 --log-level=warning \
+                --allow-overwrite --outfile="$file"
+            done
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

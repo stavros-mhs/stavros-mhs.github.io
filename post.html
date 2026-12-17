@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>blog post — stavros-mhs</title>
+        <!-- Link preview (Open Graph). The image is for previews only; the page never loads it. No og:url:
+             crawlers do not run the script that reads ?p=, so a fixed one would point every post's
+             preview at the same address; without it, each preview keeps the shared address. -->
+        <meta name="description" content="hello, friend. welcome to my personal website. have fun looking around!">
+        <meta property="og:title" content="blog post — stavros-mhs">
+        <meta property="og:description" content="hello, friend. welcome to my personal website. have fun looking around!">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="https://stavros-mhs.com/assets/img/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="The site's terminal in dark mode: whoami prints stavros-mhs, then cat WHOAMI.md prints the introduction.">
+        <meta name="twitter:card" content="summary_large_image">
+        <script>
+            // Set theme and mode on <html> before first paint, so nothing flashes.
+            (function () {
+                var root = document.documentElement;
+                // Marks that JavaScript runs, so CSS can show the controls from the first paint.
+                root.setAttribute('data-js', '');
+                var theme = null;
+                var motion = null;
+                try {
+                    theme = localStorage.getItem('theme');
+                    motion = localStorage.getItem('motion');
+                } catch (e) {
+                    // Storage is blocked: use the defaults below.
+                }
+                if (theme !== 'light' && theme !== 'dark') {
+                    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    theme = dark ? 'dark' : 'light';
+                }
+                if (motion !== 'animated' && motion !== 'minimal') {
+                    // Nothing saved: minimal (Animations off) on every screen. The visitor turns
+                    // Animations on with the button, and the choice is saved.
+                    motion = 'minimal';
+                }
+                root.setAttribute('data-theme', theme);
+                root.setAttribute('data-motion', motion);
+            })();
+        </script>
+        <link rel="preload" href="assets/fonts/noto-sans-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="assets/fonts/lora-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="assets/css/style.css">
+        <script src="assets/js/site.js" defer></script>
+        <script src="assets/js/markdown.js" defer></script>
+    </head>
+    <body data-page="post">
+        <header class="column site-header">
+            <button type="button" class="menu-button" data-control="menu" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">~/</button>
+            <div class="controls">
+                <button type="button" class="icon-button" data-control="theme" aria-label="Switch theme">
+                    <svg class="icon-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd"/></svg>
+                    <svg class="icon-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z"/></svg>
+                    <span class="caption" aria-hidden="true">Theme: <span class="caption-light">light</span><span class="caption-dark">dark</span></span>
+                </button>
+                <button type="button" class="icon-button motion-button" data-control="motion" role="switch" aria-checked="false" aria-label="Animations">
+                    <svg class="motion-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ball-shadow" d="M6.5 21h11"/><g class="ball"><circle cx="12" cy="13.5" r="4.5"/><circle class="ball-fill" cx="12" cy="13.5" r="4.5" fill="currentColor"/></g></svg>
+                    <span class="caption" aria-hidden="true">Animations: <span class="caption-on">on</span><span class="caption-off">off</span></span>
+                </button>
+            </div>
+        </header>
+
+        <main class="column post" id="post">
+            <noscript>
+                <h1>blog post</h1>
+                <p>Posts are shown here with JavaScript. Without it, you can read each post as raw markdown from the <a href="index.html#blog">blog list</a>.</p>
+            </noscript>
+            <!-- The way back, after the post, as the terminal's > cd .. link. In <main>, so it works
+                 without JavaScript and hides with the page when the terminal runs, which prints
+                 its own > cd .. instead. -->
+            <p class="post-up"><a href="index.html#blog">&gt; cd ~/blog</a></p>
+        </main>
+
+        <script>
+            // Renders blog/<p>.md into <main>. Runs after the deferred markdown.js.
+            document.addEventListener('DOMContentLoaded', function () {
+                var main = document.getElementById('post');
+                var name = new URLSearchParams(window.location.search).get('p');
+
+                // The cd ~/blog link in the page, kept after whatever is rendered.
+                var up = main.querySelector('.post-up');
+
+                function addUpLink() {
+                    if (up) {
+                        main.appendChild(up);
+                    }
+                }
+
+                // Coming from the index, a plain click goes back in history instead, so the index
+                // is as it was left, scroll position included. Otherwise, and for middle clicks,
+                // modifier keys or a new tab, it is the plain link to index.html#blog. If going
+                // back does nothing (no entry to go back to), the link is followed after a moment.
+                // Where the browser lists its history entries (the Navigation API), the entry
+                // before this one must be the index too.
+                function isIndex(url) {
+                    try {
+                        var at = new URL(url);
+                        var index = new URL('index.html', window.location.href);
+                        var dir = index.pathname.replace(/index\.html$/, '');
+                        return at.origin === window.location.origin && (at.pathname === index.pathname || at.pathname === dir);
+                    } catch (e) {
+                        return false;
+                    }
+                }
+
+                function cameFromIndex() {
+                    if (!isIndex(document.referrer) || window.history.length < 2) {
+                        return false;
+                    }
+                    var nav = window.navigation;
+                    if (nav && nav.currentEntry && typeof nav.entries === 'function') {
+                        var before = nav.entries()[nav.currentEntry.index - 1];
+                        return Boolean(before) && isIndex(before.url);
+                    }
+                    return true;
+                }
+
+                if (up && cameFromIndex()) {
+                    var link = up.querySelector('a');
+                    var fallback = null;
+                    link.addEventListener('click', function (event) {
+                        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                            return;
+                        }
+                        event.preventDefault();
+                        window.history.back();
+                        fallback = setTimeout(function () {
+                            window.location.href = link.href;
+                        }, 500);
+                    });
+                    window.addEventListener('pagehide', function () {
+                        clearTimeout(fallback);
+                    });
+                }
+
+                function notFound() {
+                    main.textContent = '';
+                    var h1 = document.createElement('h1');
+                    h1.textContent = 'post not found';
+                    main.appendChild(h1);
+                    addUpLink();
+                    document.title = 'post not found — stavros-mhs';
+                }
+
+                function show(source) {
+                    // Line 1 is "# Title", line 2 the date (YYYY-MM-DD), then a blank line and the body.
+                    var lines = source.replace(/\r\n?/g, '\n').split('\n');
+                    var title = lines[0].replace(/^#\s*/, '').trim();
+                    var date = (lines[1] || '').trim();
+                    var hasDate = /^\d{4}-\d{2}-\d{2}$/.test(date);
+                    var body = lines.slice(hasDate ? 2 : 1).join('\n');
+
+                    var article = document.createElement('article');
+                    var header = document.createElement('header');
+                    header.className = 'post-header';
+                    var h1 = document.createElement('h1');
+                    h1.textContent = title;
+                    header.appendChild(h1);
+                    if (hasDate) {
+                        var p = document.createElement('p');
+                        p.className = 'post-date';
+                        var time = document.createElement('time');
+                        time.setAttribute('datetime', date);
+                        time.textContent = date;
+                        p.appendChild(time);
+                        header.appendChild(p);
+                    }
+                    var content = document.createElement('div');
+                    content.className = 'post-body';
+                    content.innerHTML = window.renderMarkdown(body);
+                    article.appendChild(header);
+                    article.appendChild(content);
+
+                    main.textContent = '';
+                    main.appendChild(article);
+                    addUpLink();
+                    document.title = title + ' — stavros-mhs';
+                }
+
+                if (!name || !/^[a-z0-9-]+$/.test(name) || typeof window.renderMarkdown !== 'function') {
+                    notFound();
+                    return;
+                }
+                fetch('blog/' + name + '.md')
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error(response.status);
+                        }
+                        return response.text();
+                    })
+                    .then(show)
+                    .catch(notFound);
+            });
+        </script>
+    </body>
+</html>

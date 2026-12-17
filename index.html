@@ -1,140 +1,192 @@
-    <!DOCTYPE html>
-    <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Stavros Michailidis — Undergraduate Student at NKUA</title>
-        <link rel="stylesheet" href="style.css">
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans&display=swap">
+        <title>stavros-mhs</title>
+        <!-- Link preview (Open Graph). The image is for previews only; the page never loads it. -->
+        <meta name="description" content="hello, friend. welcome to my personal website. have fun looking around!">
+        <meta property="og:title" content="stavros-mhs">
+        <meta property="og:description" content="hello, friend. welcome to my personal website. have fun looking around!">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://stavros-mhs.com/">
+        <meta property="og:image" content="https://stavros-mhs.com/assets/img/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="The site's terminal in dark mode: whoami prints stavros-mhs, then cat WHOAMI.md prints the introduction.">
+        <meta name="twitter:card" content="summary_large_image">
+        <script>
+            // Set theme and mode on <html> before first paint, so nothing flashes.
+            (function () {
+                var root = document.documentElement;
+                // Marks that JavaScript runs, so CSS can show the controls from the first paint.
+                root.setAttribute('data-js', '');
+                var theme = null;
+                var motion = null;
+                try {
+                    theme = localStorage.getItem('theme');
+                    motion = localStorage.getItem('motion');
+                } catch (e) {
+                    // Storage is blocked: use the defaults below.
+                }
+                if (theme !== 'light' && theme !== 'dark') {
+                    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    theme = dark ? 'dark' : 'light';
+                }
+                // Phone-like: the same query as PHONE_QUERY in site.js. Phones and touch tablets get the
+                // page itself, never the terminal, so they always need Lora (below).
+                var phone = window.matchMedia && window.matchMedia('(max-width: 600px), (hover: none) and (pointer: coarse)').matches;
+                if (motion !== 'animated' && motion !== 'minimal') {
+                    // Nothing saved: minimal (Animations off) on every screen. The visitor turns
+                    // Animations on with the button, and the choice is saved.
+                    motion = 'minimal';
+                }
+                root.setAttribute('data-theme', theme);
+                root.setAttribute('data-motion', motion);
+                // Lora is the minimal page's prose font. The terminal (animated, not phone-like) shows
+                // no prose at first, so it is preloaded only for the minimal layout.
+                if (motion !== 'animated' || phone) {
+                    var lora = document.createElement('link');
+                    lora.rel = 'preload';
+                    lora.href = 'assets/fonts/lora-400-normal.woff2';
+                    lora.as = 'font';
+                    lora.type = 'font/woff2';
+                    lora.crossOrigin = '';
+                    document.head.appendChild(lora);
+                }
+            })();
+        </script>
+        <link rel="preload" href="assets/fonts/noto-sans-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <noscript><link rel="preload" href="assets/fonts/lora-400-normal.woff2" as="font" type="font/woff2" crossorigin></noscript>
+        <link rel="stylesheet" href="assets/css/style.css">
+        <script src="assets/js/site.js" defer></script>
     </head>
-    <body class="dark-mode">
-        <nav class="navbar">
-            <div class="nav-container">
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#hobbies">Hobbies</a>
-                <a href="#contact">Contact</a>
-
-                <input type="checkbox" id="toggle" checked>
-                <div class="display">
-                    <label for="toggle">
-                        <div class="circle">
-                            <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z" />
-                            </svg>
-                            <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                                <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                    </label>
-                </div>
+    <body>
+        <header class="column site-header">
+            <button type="button" class="menu-button" data-control="menu" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">~/</button>
+            <nav class="quick-links" aria-label="Quick links">
+                <ul>
+                    <li><a href="#contact">CONTACT.md</a></li>
+                    <li><a href="CV.pdf" target="_blank" rel="noopener">CV.pdf</a></li>
+                    <li><a href="#skills">skills/</a></li>
+                    <li><a href="#projects">projects/</a></li>
+                    <li><a href="#blog">blog/</a></li>
+                    <li><a href="#archive">archive/</a></li>
+                </ul>
+            </nav>
+            <div class="controls">
+                <button type="button" class="icon-button" data-control="theme" aria-label="Switch theme">
+                    <svg class="icon-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd"/></svg>
+                    <svg class="icon-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z"/></svg>
+                    <span class="caption" aria-hidden="true">Theme: <span class="caption-light">light</span><span class="caption-dark">dark</span></span>
+                </button>
+                <button type="button" class="icon-button motion-button" data-control="motion" role="switch" aria-checked="false" aria-label="Animations">
+                    <svg class="motion-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ball-shadow" d="M6.5 21h11"/><g class="ball"><circle cx="12" cy="13.5" r="4.5"/><circle class="ball-fill" cx="12" cy="13.5" r="4.5" fill="currentColor"/></g></svg>
+                    <span class="caption" aria-hidden="true">Animations: <span class="caption-on">on</span><span class="caption-off">off</span></span>
+                </button>
             </div>
-        </nav>
-        <main>
-            <section>
-                <h1>Stavros Michailidis — Undergraduate Student at NKUA</h1>
-            </section>
+        </header>
 
-            <section>
+        <main class="column">
+            <section id="whoami" data-path="WHOAMI.md">
+                <h1>whoami</h1>
+                <!-- NOW: the date the now lines below were last edited; update it with them -->
+                <p class="updated">updated <time datetime="2026-12-17">17 Dec 2026</time></p>
+                <!-- END NOW -->
+                <p>
                     I'm a Computer Science undergraduate at the National and Kapodistrian University of Athens (NKUA).
                     I've worked on applied AI, my project Thesis <a href="https://github.com/stavros-mhs/Ginny">Ginny</a>, is a multi-agent, homework solving system built to
                     help educators assess the robustness of their assignments to LLM systems.
-                    <br>
-                    <br>
-                    I'm passionate about tooling and efficient workflows.
-
+                </p>
+                <p>I'm passionate about tooling and efficient workflows.</p>
+                <p class="job">Working as an ML/agent software developer at <a href="https://www.linkedin.com/company/covariance-data-driven-ai-innovation/">Covariance</a> since July 2026.</p>
+                <!-- NOW: edit the three lines below, then the updated date at the top of whoami -->
+                <p id="now"><span class="lead-in">latest listen:</span> <a href="https://youtu.be/B5L6frrBBxU">The Clearance</a>&nbsp;–&nbsp;<a href="https://en.wikipedia.org/wiki/Evidence_(musician)">Evidence</a></p>
+                <p><span class="lead-in">latest read:</span> On Becoming a Person&nbsp;–&nbsp;<a href="https://en.wikipedia.org/wiki/Carl_Rogers">Carl&nbsp;Rogers</a></p>
+                <p><span class="lead-in">on my mind:</span> sandboxing for agents is pretty bad rn, huh?</p>
+                <!-- END NOW -->
+                <p id="hobbies"><span class="lead-in">hobbies:</span> music, board/video games, basketball, coding</p>
             </section>
 
-            <hr>
-
-            <section id="projects">
-                <h2>Open Source Projects</h2>
-                <ul>
-                    <li><a href="https://github.com/stavros-mhs/Ginny">Ginny - An Autonomous Homework Solving System (BSc Thesis)</a></li>
-                    <li><a href="https://github.com/stavros-mhs/aralloc">Aralloc - A Simple Memory Arena Allocator for C/C++</a></li>
-                </ul>
-            </section>
-
-            <hr>
-
-            <section id="skills">
-                <h2>Skills</h2>
-                <ul class="skills-list">
-                    <li> <strong>Languages:</strong> Python, C/C++, Bash, SQL, MATLAB </li>
-                    <li> <strong>Frameworks &amp; Libraries:</strong> Langgraph, Langchain, pytest </li>
-                    <li> <strong>Tools &amp; Platforms:</strong> Git, Github Actions, Linux, QEMU, GDB, Latex</li>
-                    <li> <strong> Concepts:</strong> LLM agents, CI/CD Pipelines</li>
-                </ul>
-            </section>
-
-            <hr>
-
-            <section id="hobbies">
-                <h2>Hobbies</h2>
-
-                music, board/video games, basketball, coding
-            </section>
-
-            <hr>
-
-            <section id="contact">
-                <h2>Contact Info</h2>
-                <ul class="contact-list">
+            <section id="contact" data-path="CONTACT.md">
+                <h2>contact</h2>
+                <ul class="link-list contact-list">
                     <li>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="4" width="20" height="16" rx="2"/>
-                            <path d="M2 7l10 7 10-7"/>
-                        </svg>
-                        <a href="mailto:stavros.mhs@gmail.com">stavros.mhs@gmail.com</a>
-                    </li>
-                    <li>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23A11.52 11.52 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.479 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                        <a href="https://github.com/stavros-mhs/">github.com/stavros-mhs</a>
-                    </li>
-                    <li>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                             <polyline points="14 2 14 8 20 8"/>
                             <line x1="16" y1="13" x2="8" y2="13"/>
                             <line x1="16" y1="17" x2="8" y2="17"/>
                             <polyline points="10 9 9 9 8 9"/>
                         </svg>
-                        <a href="cv.pdf" target="_blank" rel="noopener">view CV</a>
+                        <a href="CV.pdf" target="_blank" rel="noopener">view CV</a>
+                    </li>
+                    <li>
+                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                        <a href="https://www.linkedin.com/in/stavros-michailidis/">linkedin.com/in/stavros-michailidis</a>
+                    </li>
+                    <li>
+                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="M2 7l10 7 10-7"/>
+                        </svg>
+                        <a href="mailto:stavros.mhs@gmail.com">stavros.mhs@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23A11.52 11.52 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.479 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        <a href="https://github.com/stavros-mhs/">github.com/stavros-mhs</a>
                     </li>
                 </ul>
             </section>
 
-            <hr>
+            <section id="skills" data-path="skills/SKILLS.md">
+                <h2>skills</h2>
+                <ul class="skills-list">
+                    <li><span class="lead-in">languages:</span> Python, C/C++, Bash, SQL, MATLAB</li>
+                    <li><span class="lead-in">frameworks &amp; libraries:</span> Langgraph, Langchain, pytest</li>
+                    <li><span class="lead-in">tools &amp; platforms:</span> Git, Github Actions, Linux, QEMU, GDB, Latex</li>
+                    <li><span class="lead-in">concepts:</span> LLM agents, CI/CD Pipelines</li>
+                </ul>
+            </section>
+
+            <section id="projects" data-path="projects/">
+                <h2>projects</h2>
+                <article id="ginny" data-path="projects/ginny/BRIEF.md">
+                    <h3><a href="https://github.com/stavros-mhs/Ginny">Ginny - An Autonomous Homework Solving System (BSc Thesis)</a></h3>
+                    <p>A multi-agent system built with LangChain/LangGraph that attempts to solve homework assignments the way a student with an LLM naively would.</p>
+                </article>
+                <article id="aralloc" data-path="projects/aralloc/BRIEF.md">
+                    <h3><a href="https://github.com/stavros-mhs/aralloc">Aralloc - A Simple Memory Arena Allocator for C/C++</a></h3>
+                    <p>A simple arena allocator for C/C++ inspired by <a href="https://nothings.org">Sean Barrett</a>'s <a href="https://github.com/nothings/stb">stb libraries</a>.</p>
+                </article>
+            </section>
+
+            <section id="blog" data-path="blog/">
+                <h2>blog</h2>
+                <div class="section-intro" data-path="blog/README.md">
+                    <p>I occasionally write to sort out my thoughts. Maybe others will find them helpful too.</p>
+                    <p>No strict schedule. I'll upload something once the post is ready.</p>
+                </div>
+                <!-- BLOG: one <li> per post, newest first, such as
+                     <li><a href="blog/<name>.md">title</a> <time datetime="YYYY-MM-DD">YYYY-MM-DD</time></li> -->
+                <ul class="link-list post-list">
+                </ul>
+                <!-- END BLOG -->
+            </section>
+
+            <section id="archive" data-path="archive/BLOGS.md">
+                <h2>archive</h2>
+                <p class="section-intro">I appreciate people who take the time and effort to structure their ideas. This is a collection of writing I enjoyed. An archive for me and hopefully interesting for you too.</p>
+                <!-- ARCHIVE: one <li> per link -->
+                <ul class="link-list">
+                    <li><a href="https://maxhalford.github.io/blog/text-classification-zstd">Text classification with Python 3.14's zstd module</a>&nbsp;–&nbsp;Max&nbsp;Halford</li>
+                </ul>
+                <!-- END ARCHIVE -->
+            </section>
         </main>
-
-        <script>
-            // Dark mode toggle functionality
-            const toggle = document.getElementById('toggle');
-            const body = document.body;
-
-            // Load saved preference or default to dark mode
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'light') {
-                body.classList.remove('dark-mode');
-                toggle.checked = false;
-            } else {
-                // Default to dark mode
-                body.classList.add('dark-mode');
-                toggle.checked = true;
-            }
-
-            // Toggle theme on checkbox change
-            toggle.addEventListener('change', function() {
-                if (this.checked) {
-                    body.classList.add('dark-mode');
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    body.classList.remove('dark-mode');
-                    localStorage.setItem('theme', 'light');
-                }
-            });
-        </script>
     </body>
-    </html>
+</html>

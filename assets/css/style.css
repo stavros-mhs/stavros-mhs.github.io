@@ -1,0 +1,1509 @@
+/* Palette: Flexoki by Steph Ango, MIT licence, stephango.com/flexoki
+ *
+ * Every colour on the site comes from the token blocks below. Replace these
+ * blocks to swap the whole palette; nothing after them holds a raw colour.
+ *
+ * The head script in index.html sets data-theme on <html> before first paint.
+ * Without JavaScript there is no data-theme, so the :not([data-theme]) blocks
+ * follow the system preference instead.
+ */
+
+:root[data-theme="light"],
+:root:not([data-theme]) {
+    --bg: #fffcf0;
+    --surface: #f2f0e5;
+    --text: #100f0f;
+    --muted: #6f6e69;
+    --accent: #bc5215;
+    --link: #af3029;
+    --prompt: #9d4310;
+    --dir: #9d4310;
+    --term-muted: #575653;
+    --rule: #e6e4d9;
+    --hl: #da702c44;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --bg: #282726;
+    --surface: #343331;
+    --text: #cecdc3;
+    --muted: #b7b5ac;
+    --accent: #ec8b49;
+    --link: #f9ae77;
+    --prompt: #ec8b49;
+    --dir: #ec8b49;
+    --term-muted: #b7b5ac;
+    --rule: #403e3c;
+    --hl: #da702c40;
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --bg: #282726;
+        --surface: #343331;
+        --text: #cecdc3;
+        --muted: #b7b5ac;
+        --accent: #ec8b49;
+        --link: #f9ae77;
+        --prompt: #ec8b49;
+        --dir: #ec8b49;
+        --term-muted: #b7b5ac;
+        --rule: #403e3c;
+        --hl: #da702c40;
+        color-scheme: dark;
+    }
+}
+
+/* Fonts: self-hosted subsets, licences in assets/fonts/OFL-*.txt */
+
+@font-face {
+    font-family: "Noto Sans Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/noto-sans-mono-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Noto Sans Mono";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/noto-sans-mono-700-normal.woff2") format("woff2");
+}
+
+/* Box drawing (U+2500-257F), arrows (U+2190-2193) and the carets U+25B8 and U+25BE, which
+   the Latin subset lacks. Pinned from the variable font at weight 400, width 100. Each face
+   is declared after the Latin face of the same weight, with the same descriptors, so the
+   browser treats the pair as one font: it tries this file first for these characters only
+   and fetches it only when one of them is on the page. Bold text reuses the same file;
+   the lines look the same. */
+@font-face {
+    font-family: "Noto Sans Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/noto-sans-mono-symbols-400.woff2") format("woff2");
+    unicode-range: U+2190-2193, U+2500-257F, U+25B8, U+25BE;
+}
+
+@font-face {
+    font-family: "Noto Sans Mono";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/noto-sans-mono-symbols-400.woff2") format("woff2");
+    unicode-range: U+2190-2193, U+2500-257F, U+25B8, U+25BE;
+}
+
+@font-face {
+    font-family: "Lora";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/lora-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Lora";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/lora-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Lora";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/lora-700-normal.woff2") format("woff2");
+}
+
+/* Reset */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+    margin: 0;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* Hidden stays hidden, whatever display a class gives. */
+[hidden] {
+    display: none !important;
+}
+
+/* Inline icons without a size of their own match the text size. */
+svg:not([width]) {
+    width: 1em;
+    height: 1em;
+}
+
+/* Base typography */
+
+:root {
+    --font-mono: "Noto Sans Mono", ui-monospace, monospace;
+    --font-prose: "Lora", Georgia, serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-prose);
+    font-size: 1.125rem;
+    line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+code,
+kbd,
+pre,
+samp {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    font-variant-ligatures: none;
+}
+
+a {
+    color: var(--link);
+}
+
+/* No browser tap highlight anywhere: its default colour is not in the palette. Focus shows
+   with the --accent ring, and links act at once. The property is inherited. */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* The ring colour is set at rest too, so a colour fade never runs on focus. */
+a,
+button {
+    outline-color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Theme change: in animated mode only, colours fade over 0.5s. Minimal mode changes at once.
+   The fade runs only while site.js marks a theme change with data-theme-fading, so layout
+   and width changes never fade. It is the fallback where the circle reveal is unsupported. */
+:root[data-motion="animated"][data-theme-fading],
+:root[data-motion="animated"][data-theme-fading] *,
+:root[data-motion="animated"][data-theme-fading] *::before,
+:root[data-motion="animated"][data-theme-fading] *::after {
+    transition-property: color, background-color, border-color, fill, outline-color;
+    transition-duration: 0.5s;
+    transition-timing-function: ease;
+}
+
+/* Page layout: one centred column */
+
+body {
+    padding: 2.5rem 1.5rem 5rem;
+}
+
+.column {
+    max-width: 42rem;
+    margin-inline: auto;
+}
+
+p + p {
+    margin-top: 1rem;
+}
+
+/* Consecutive lead-in lines (latest listen:, latest read:, on my mind:, hobbies:) read as one
+   block: a tight gap between them, the paragraph gap before and after the group. */
+main p:has(> .lead-in:first-child) + p:has(> .lead-in:first-child) {
+    margin-top: 0.25rem;
+}
+
+/* Prose and list items avoid a lone last word where the browser supports it; elsewhere this
+   does nothing. */
+main p,
+main li {
+    text-wrap: pretty;
+}
+
+/* Quick links */
+
+.quick-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 0 0 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-variant-ligatures: none;
+}
+
+/* On a narrow desktop window the row needs less space between links to stay on one line. */
+@media (min-width: 601px) and (max-width: 640px) and (hover: hover), (min-width: 601px) and (max-width: 640px) and (pointer: fine), (min-width: 601px) and (max-width: 640px) and (pointer: none) {
+    .quick-links ul {
+        gap: 0.25rem 1rem;
+    }
+}
+
+/* Headings: code style, with the markdown prefix kept in CSS */
+
+h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    overflow-wrap: break-word;
+}
+
+h1::before {
+    content: "# ";
+}
+
+/* Section headings are top level, like the h1; they stay h2 so the page keeps one h1. */
+h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+}
+
+h2::before {
+    content: "# ";
+}
+
+h3 {
+    display: flex;
+    align-items: baseline;
+    font-size: 1rem;
+    overflow-wrap: break-word;
+}
+
+/* The prefix sits beside the title, which wraps with a hanging indent. */
+h3::before {
+    content: "## ";
+    flex-shrink: 0;
+    white-space: pre;
+    color: var(--accent);
+}
+
+h3 a {
+    min-width: 0;
+}
+
+/* Sections, divided by quiet rules */
+
+main > section {
+    padding-top: 2.5rem;
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+#whoami {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.lead-in {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-ligatures: none;
+}
+
+section,
+article[id],
+#now,
+#hobbies {
+    scroll-margin-top: 1.5rem;
+}
+
+article + article {
+    margin-top: 1.75rem;
+}
+
+article p {
+    margin-top: 0.5rem;
+}
+
+/* Placeholders and secondary text */
+
+[data-placeholder],
+.updated,
+.post-list time {
+    color: var(--muted);
+}
+
+.job {
+    margin-top: 1rem;
+}
+
+.section-intro {
+    margin-bottom: 1rem;
+}
+
+.updated,
+.post-list time {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-ligatures: none;
+}
+
+.updated {
+    margin-top: 0.75rem;
+}
+
+/* A work in progress notice (a WIP.md section): a quiet line at the top of an unfinished
+   section, on the page only; the terminal prints its own copy. */
+main .wip {
+    margin-bottom: 1rem;
+    padding-left: 0.75rem;
+    border-left: 2px solid var(--rule);
+}
+
+main .wip p {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-ligatures: none;
+}
+
+/* Lists */
+
+.skills-list,
+.link-list {
+    padding: 0;
+    list-style: none;
+}
+
+.skills-list li + li,
+.link-list li + li {
+    margin-top: 0.5rem;
+}
+
+.post-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.contact-list svg {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--accent);
+}
+
+/* The highlighter, for emphasis */
+
+mark {
+    background: linear-gradient(transparent 58%, var(--hl) 58%);
+    color: inherit;
+}
+
+/* Blog post page */
+
+.post-header {
+    margin-bottom: 2rem;
+}
+
+.post-header h1 {
+    margin-bottom: 0.5rem;
+}
+
+.post-date {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-ligatures: none;
+}
+
+.post-body {
+    overflow-wrap: break-word;
+}
+
+.post-body > * + * {
+    margin-top: 1.25rem;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4,
+.post-body h5 {
+    margin-top: 2.5rem;
+    margin-bottom: 0;
+}
+
+/* Post headings can hold inline code or emphasis, so they stay in normal flow. */
+.post-body h3 {
+    display: block;
+}
+
+.post-body h3::before {
+    white-space: normal;
+}
+
+.post-body h4,
+.post-body h5 {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.post-body h4::before {
+    content: "### ";
+}
+
+.post-body h5::before {
+    content: "#### ";
+}
+
+.post-body ul,
+.post-body ol {
+    padding-left: 1.5rem;
+}
+
+.post-body li + li,
+.post-body li > ul,
+.post-body li > ol {
+    margin-top: 0.375rem;
+}
+
+.post-body li > p + p {
+    margin-top: 0.5rem;
+}
+
+.post-body blockquote {
+    margin-inline: 0;
+    margin-bottom: 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+    font-style: italic;
+}
+
+.post-body blockquote > * + * {
+    margin-top: 1rem;
+}
+
+.post-body hr {
+    height: 0;
+    margin-block: 2.5rem;
+    border: 0;
+    border-top: 1px solid var(--rule);
+}
+
+.post-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Code on --surface takes --text: --muted does not reach 4.5:1 on --surface in the light theme. */
+.post-body code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+/* Code inside a link keeps the link colour, which reaches 4.5:1 on --surface. */
+.post-body a code {
+    color: inherit;
+}
+
+.post-body pre {
+    margin-inline: 0;
+    margin-bottom: 0;
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    background-color: var(--surface);
+    color: var(--text);
+    line-height: 1.55;
+}
+
+.post-body pre code {
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.875rem;
+}
+
+/* cd ~/blog: after a post, at the right of the column, styled as the terminal's > cd .. link. */
+.post-up {
+    margin-top: 1.5rem;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-variant-ligatures: none;
+}
+
+/* Phone-like screens: (max-width: 600px), (hover: none) and (pointer: coarse).
+   That is a narrow window, or a touch screen without hover, such as a phone or a tablet; it
+   matches PHONE_QUERY in site.js. The desktop layouts below use its exact opposite: a width
+   query and (hover: hover), (pointer: fine) or (pointer: none), so a touch tablet never gets
+   them, while a narrow desktop window with a mouse does. */
+
+/* Controls: the theme toggle and the Animations button, and the ~/ menu on phones.
+   They work only with JavaScript, so they show only once the head script has set data-js.
+   Without it the quick links row shows and the controls stay hidden. */
+
+.controls,
+.menu-button {
+    display: none;
+}
+
+:root[data-js] .controls {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+}
+
+.icon-button > svg {
+    width: 20px;
+    height: 20px;
+    overflow: visible;
+}
+
+:root[data-theme="dark"] .icon-moon,
+:root[data-theme="light"] .icon-sun {
+    display: none;
+}
+
+/* Captions: the control and its current state, shown on hover or keyboard focus, to the
+   left of the buttons. They are visual only (aria-hidden); the buttons keep their names. */
+.caption {
+    position: absolute;
+    top: 22px;
+    right: calc(100% + 8px);
+    z-index: 1;
+    display: none;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-variant-ligatures: none;
+    line-height: 1.5;
+    white-space: nowrap;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.icon-button:focus-visible .caption {
+    display: block;
+}
+
+@media (hover: hover) {
+    .icon-button:hover .caption {
+        display: block;
+    }
+}
+
+.caption-dark,
+.caption-on,
+:root[data-theme="dark"] .caption-light,
+:root[data-motion="animated"] .caption-off {
+    display: none;
+}
+
+:root[data-theme="dark"] .caption-dark,
+:root[data-motion="animated"] .caption-on {
+    display: inline;
+}
+
+/* While a switch plays, the caption shows the state asked for; the mode follows when the
+   ball's bounces end. */
+.motion-button[data-request="on"] .caption-on,
+.motion-button[data-request="off"] .caption-off {
+    display: inline;
+}
+
+.motion-button[data-request="on"] .caption-off,
+.motion-button[data-request="off"] .caption-on {
+    display: none;
+}
+
+/* The Animations icon: a ball resting on the floor over its shadow. Off, the ball is hollow;
+   on, a filled layer over it shows. The rest state follows data-motion, so it is right from
+   the first paint. site.js bounces the ball and fades the filled layer, with transform and
+   opacity only. */
+.motion-icon .ball,
+.motion-icon .ball-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.motion-icon .ball-fill {
+    opacity: 0;
+}
+
+:root[data-motion="animated"] .motion-icon .ball-fill {
+    opacity: 1;
+}
+
+/* Every window that is not phone-like: the pair is stacked and fixed at the top right. It
+   takes the right 60px of the window (16px margin and the 44px buttons); with a 16px gap,
+   content keeps 76px clear of the window's right edge. */
+@media (min-width: 601px) and (hover: hover), (min-width: 601px) and (pointer: fine), (min-width: 601px) and (pointer: none) {
+    :root[data-js] .controls {
+        top: 16px;
+        right: 16px;
+        z-index: 5;
+        flex-direction: column;
+    }
+
+    /* Fixed to the window. Change fixed to absolute for a stack that scrolls with the page. */
+    .controls {
+        position: fixed;
+    }
+
+    .motion-button .caption {
+        top: 74px;
+    }
+}
+
+/* 601px to 911px: the text column keeps 76px clear on the right, so it never runs under the
+   stack. Where the 42rem column fits with that room on both sides it stays centred;
+   narrower, its left side keeps the usual 1.5rem and the column narrows. */
+@media (min-width: 601px) and (max-width: 911px) and (hover: hover), (min-width: 601px) and (max-width: 911px) and (pointer: fine), (min-width: 601px) and (max-width: 911px) and (pointer: none) {
+    :root[data-js] body {
+        padding-right: max(4.75rem, calc((100% - 42rem) / 2));
+        padding-left: max(1.5rem, calc((100% - 42rem) / 2));
+    }
+}
+
+/* Below 1144px a caption left of the stack would cover the text column or the 760px
+   terminal box, so none shows there. The buttons keep their names. */
+@media (min-width: 601px) and (max-width: 1143px) and (hover: hover), (min-width: 601px) and (max-width: 1143px) and (pointer: fine), (min-width: 601px) and (max-width: 1143px) and (pointer: none) {
+    .controls .icon-button:hover .caption,
+    .controls .icon-button:focus-visible .caption {
+        display: none;
+    }
+}
+
+/* Phone-like screens (phones, and touch tablets at any width): one row, the ~/ menu button at
+   the left, the theme toggle at the far right and the Animations button just left of it. They
+   replace the quick links when JavaScript runs. */
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+    :root[data-js] .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: -0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    :root[data-js] .site-header .quick-links {
+        display: none;
+    }
+
+    /* Shown again after a small scroll up, away from the top (site.js sets data-header). Sticky
+       keeps its place in the flow, so nothing below it moves. The page colour fills it and the
+       side margins beside it, so text scrolling under it does not show through. */
+    :root[data-js] .site-header[data-header] {
+        position: sticky;
+        top: 0.75rem;
+        z-index: 4;
+        background-color: var(--bg);
+        box-shadow: 0 -0.75rem var(--bg), -1rem 0 var(--bg), 1rem 0 var(--bg), -1rem -0.75rem var(--bg), 1rem -0.75rem var(--bg);
+    }
+
+    /* Reversed, so the theme toggle (first in the source, and in Tab order) sits at the far right. */
+    :root[data-js] .controls {
+        position: relative;
+        flex-direction: row-reverse;
+        margin-right: -0.5rem;
+    }
+
+    .motion-button .caption {
+        top: 22px;
+    }
+
+    :root[data-js] .menu-button {
+        display: inline-flex;
+        align-items: center;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0 0 0 -0.5rem;
+        padding: 0 0.5rem;
+        border: 0;
+        background: none;
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        font-weight: 700;
+        font-variant-ligatures: none;
+        cursor: pointer;
+    }
+}
+
+/* The ~/ menu panel, over a blurred page. */
+.menu {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+}
+
+.menu-scrim {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.menu-panel {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    /* Room inside the scrolling box for every focus ring (2px at a 3px offset): 6px above
+       the close button, 12px at the sides, 8px below the last row. */
+    padding: 0.375rem 0.75rem 0.5rem;
+    /* A row focused at the scrolling edge scrolls in with its ring, not just its box. */
+    scroll-padding-block: 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-variant-ligatures: none;
+}
+
+.menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-root {
+    color: var(--prompt);
+    font-weight: 700;
+}
+
+.menu-close {
+    margin-right: -0.25rem;
+    color: var(--text);
+}
+
+/* Touch tablets: the panel opens at the column's left edge, under ~/, at a phone's width. */
+@media (min-width: 601px) and (hover: none) and (pointer: coarse) {
+    .menu-panel {
+        right: auto;
+        left: max(12px, calc((100% - 42rem) / 2 - 4px));
+        width: min(24rem, calc(100% - 24px));
+    }
+}
+
+/* The tree. Lines use the box-drawing glyphs, as in the terminal. Every row is 44px tall,
+   taller than a glyph, so each line cell also draws its vertical rail as a background that
+   fills the row: 0.071em wide at the glyph's stroke, 0.2645em from the cell's left. */
+.tree,
+.tree ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tree-row {
+    display: flex;
+    line-height: 44px;
+    white-space: pre;
+}
+
+.tree-line {
+    flex-shrink: 0;
+    color: var(--term-muted);
+    background-repeat: no-repeat;
+}
+
+.tree-rail,
+.tree-tee {
+    background-image: linear-gradient(to right, transparent 0.2645em, var(--term-muted) 0.2645em, var(--term-muted) 0.3355em, transparent 0.3355em);
+}
+
+.tree-elbow {
+    background-image: linear-gradient(to right, transparent 0.2645em, var(--term-muted) 0.2645em, var(--term-muted) 0.3355em, transparent 0.3355em);
+    background-size: 100% calc(50% + 0.06em);
+}
+
+.tree a,
+.tree button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    line-height: 44px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tree button {
+    color: var(--dir);
+    font-weight: 700;
+}
+
+/* Theme change reveal (animated mode, with View Transitions; set up by site.js). The new
+   theme is the live page, clipped to a circle that grows from the toggle's corner; every
+   other reveal shrinks the old theme back into the corner instead (below). */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+:root[data-reveal="start"]::view-transition-new(root) {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+}
+
+/* Two identical keyframes: switching between them restarts the circle from its radius. */
+@keyframes theme-reveal-a {
+    from {
+        clip-path: circle(var(--reveal-from) at var(--reveal-x) var(--reveal-y));
+    }
+
+    to {
+        clip-path: circle(var(--reveal-to) at var(--reveal-x) var(--reveal-y));
+    }
+}
+
+@keyframes theme-reveal-b {
+    from {
+        clip-path: circle(var(--reveal-from) at var(--reveal-x) var(--reveal-y));
+    }
+
+    to {
+        clip-path: circle(var(--reveal-to) at var(--reveal-x) var(--reveal-y));
+    }
+}
+
+:root[data-reveal="a"]::view-transition-new(root) {
+    animation: theme-reveal-a var(--reveal-ms) var(--reveal-ease) both;
+}
+
+:root[data-reveal="b"]::view-transition-new(root) {
+    animation: theme-reveal-b var(--reveal-ms) var(--reveal-ease) both;
+}
+
+/* A shrink (every other reveal): the old theme's snapshot is on top, clipped to the circle,
+   which shrinks into the toggle's corner; the new theme shows from underneath. */
+:root[data-reveal-layer="old"]::view-transition-old(root) {
+    z-index: 1;
+}
+
+:root[data-reveal-layer="old"]::view-transition-new(root) {
+    animation: none;
+    clip-path: none;
+}
+
+:root[data-reveal-layer="old"][data-reveal="a"]::view-transition-old(root) {
+    animation: theme-reveal-a var(--reveal-ms) var(--reveal-ease) both;
+}
+
+:root[data-reveal-layer="old"][data-reveal="b"]::view-transition-old(root) {
+    animation: theme-reveal-b var(--reveal-ms) var(--reveal-ease) both;
+}
+
+/* Keeps the transition open while the circle turns back and forth; site.js ends it. */
+@keyframes theme-reveal-hold {
+    to {
+        opacity: 1;
+    }
+}
+
+:root[data-reveal]::view-transition-group(root) {
+    animation: theme-reveal-hold 60s linear;
+}
+
+/* Sparkle: phone-like screens (phones and touch tablets) with Animations on. sparkle.js plays
+   every effect with the Web Animations API, on opacity and transform only; these rules set the
+   waiting and resting states. None of them applies in minimal mode or on a desktop window. */
+
+@keyframes sparkle-failsafe {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+    /* Until sparkle.js first runs, what it will play waits hidden: the h1, which types in, and
+       the sections after the intro, which rise in. If the script never runs, they fade in
+       after about 1s anyway. */
+    :root[data-motion="animated"]:not([data-sparkle]) main:not(.post) > section,
+    :root[data-motion="animated"]:not([data-sparkle]) main:not(.post) h1 {
+        animation: sparkle-failsafe 0.2s ease-out 0.9s backwards;
+    }
+
+    /* Waiting to play: hidden by opacity only, so it stays in the accessibility tree. */
+    :root[data-motion="animated"][data-sparkle="on"] .sp-pre {
+        opacity: 0;
+    }
+
+    /* A heading's text for screen readers while it types; the typed copy is aria-hidden. */
+    .sp-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        border: 0;
+        white-space: nowrap;
+    }
+
+    /* The block cursor, as in the terminal. */
+    .sp-cursor {
+        display: inline-block;
+        width: 1ch;
+        height: 1em;
+        margin-left: 0.15ch;
+        background-color: var(--accent);
+        vertical-align: -0.12em;
+    }
+
+    /* The underline stroke, drawn over a link's own underline. */
+    .sp-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+    }
+
+    .sp-stroke {
+        position: absolute;
+        height: 2px;
+        border-radius: 1px;
+        background-color: var(--accent);
+        transform-origin: 0 50%;
+    }
+}
+
+/* Small screens and touch tablets: wrap cleanly, keep tap targets at 44px or more */
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+    /* Each lead-in label (latest read:, hobbies:, the skills labels) takes its own line, with its
+       value on the next, so a short value never breaks mid-phrase after the label. The page only:
+       the terminal sits outside main. */
+    main .lead-in {
+        display: block;
+    }
+
+    /* Stacked, each label over its value: a little more room between the pairs. */
+    main p:has(> .lead-in:first-child) + p:has(> .lead-in:first-child) {
+        margin-top: 0.5rem;
+    }
+
+    body {
+        padding: 1.5rem 1rem 4rem;
+        font-size: 1.0625rem;
+    }
+
+    h1,
+    h2 {
+        font-size: 1.375rem;
+    }
+
+    .quick-links ul {
+        gap: 0 1rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .quick-links a,
+    .link-list a,
+    .post-up a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    /* An archive entry's attribution follows its title (Title – Author). An inline-flex link is a
+       box, so the attribution could only start a new line after it; inline, it stays on the line of
+       the title's last word. Block padding makes each line of the link a 44px tap target without
+       moving the layout. */
+    #archive .link-list a {
+        display: inline;
+        padding-block: 0.6875rem;
+    }
+
+    h3 a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .skills-list li + li,
+    .link-list li + li {
+        margin-top: 0.25rem;
+    }
+}
+
+/* Terminal
+ *
+ * Animated mode, when not phone-like, only: terminal.js builds the view from the page's sections, and
+ * the minimal page's <main> and quick links stay in the DOM as its source, hidden. In minimal mode,
+ * and on a phone-like screen (600px or less, or a touch tablet) in either mode, there is no view and
+ * the page shows as it is. The blocks below use the desktop query lists, the exact opposite of
+ * PHONE_QUERY in site.js. The view holds a visually hidden h1, the box, and under it a file's section
+ * and the > cd .. link.
+ */
+
+:root {
+    /* The box's distance from the top of the page, the same at every width, so the box's top never
+       shifts between views or widths. The controls are a fixed stack at the top right, so the
+       body's top padding goes: the box sits 80px down, with the navbar above it. */
+    --term-top: 5rem;
+}
+
+@media (min-width: 601px) and (hover: hover), (min-width: 601px) and (pointer: fine), (min-width: 601px) and (pointer: none) {
+    /* The box is 760px at most and centred where that leaves 76px on each side (912px and wider).
+       Narrower, its right edge keeps 76px clear of the window, so neither the box nor the navbar
+       above it runs under the stack, and its left side keeps the usual 1.5rem. The bottom padding is
+       3rem rather than the page's 5rem, so the landing fits a 912x880 window without scrolling. */
+    :root[data-js][data-motion="animated"] body {
+        padding-top: 0;
+        padding-bottom: 3rem;
+        padding-right: max(4.75rem, calc((100% - 760px) / 2));
+        padding-left: max(1.5rem, calc((100% - 760px) / 2));
+    }
+}
+
+:root:not([data-motion="animated"]) .term-view {
+    display: none;
+}
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+    .term-view {
+        display: none;
+    }
+}
+
+@media (min-width: 601px) and (hover: hover), (min-width: 601px) and (pointer: fine), (min-width: 601px) and (pointer: none) {
+    :root[data-motion="animated"] main,
+    :root[data-motion="animated"] .quick-links {
+        display: none;
+    }
+
+    /* The view: at the top of the page, its top edge fixed, growing only downwards. 760px at most and
+       centred; the body's side padding is the gutter. */
+    .term-view {
+        max-width: 760px;
+        margin: var(--term-top) auto 0;
+    }
+
+    /* The view's one h1, for assistive technology: the tab title's text, not shown. It takes the
+       regular mono face, so terminal mode needs neither Lora nor the bold face. */
+    .term-heading {
+        position: absolute;
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        font-weight: 400;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .term-heading::before {
+        content: none;
+    }
+
+    .terminal {
+        padding: 1.25rem 1.5rem;
+        border-radius: 6px;
+        background-color: var(--surface);
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: 0.9375rem;
+        font-variant-ligatures: none;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+    }
+
+    /* Every line is one terminal line; output lines wrap at spaces. Paragraphs keep the page's
+       collapsed whitespace, so the source's indentation does not show. */
+    .term-line {
+        margin: 0;
+    }
+
+    .term-line + .term-line,
+    .term-out,
+    .term-out + .term-line {
+        margin-top: 0;
+    }
+
+    /* A command line: the prompt, then what is typed. A command too long for the line wraps under
+       its own first character, with the prompt kept whole. */
+    .term-cmd {
+        display: flex;
+        column-gap: 1ch;
+        white-space: pre-wrap;
+    }
+
+    .term-cmd .term-prompt {
+        flex: none;
+    }
+
+    .term-input {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .term-prompt {
+        color: var(--prompt);
+        white-space: nowrap;
+    }
+
+    /* --muted is below 4.5:1 on --surface in the light theme, so muted text here uses --term-muted. */
+    .terminal [data-placeholder],
+    .term-count {
+        color: var(--term-muted);
+    }
+
+    .term-blank {
+        min-height: 1.6em;
+    }
+
+    /* The tree: the branch glyphs come from the self-hosted symbols subset, and keep their spaces. */
+    .term-branch {
+        white-space: pre;
+    }
+
+    .term-root,
+    .term-dir {
+        color: var(--dir);
+    }
+
+    .term-name {
+        text-indent: 0;
+    }
+
+    button.term-name {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    button.term-dir {
+        color: var(--dir);
+    }
+
+    a.term-file {
+        color: var(--text);
+        text-decoration: none;
+    }
+
+    /* source/ links out to the repository, so it reads as a link. */
+    a.term-repo {
+        color: var(--link);
+    }
+
+    /* The box takes focus after a move, so the next Tab starts inside the new view. It is not a
+       control, so it shows no ring. */
+    .terminal:focus {
+        outline: none;
+    }
+
+    /* cat's output, as `bat --style=header,grid` prints a file: rules above and below the File:
+       line and the file, in --term-muted; they span the box and are not part of the text. The file
+       reads as markdown: headings with their # marks in --prompt (--accent is below 4.5:1 on
+       --surface in the light theme), list items with their - marks, and a blank line between
+       blocks. Every line is terminal text: one size, one weight, no italics. */
+    .term-rule {
+        color: var(--term-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        user-select: none;
+    }
+
+    .term-cat .term-line,
+    .term-md-list,
+    .term-md-quote,
+    .term-md-code pre {
+        margin: 0;
+        font-size: inherit;
+    }
+
+    .term-cat .term-cat-body > * + * {
+        margin-top: 1.6em;
+    }
+
+    /* Lead-in lines next to each other (latest listen:, latest read:, on my mind:, hobbies:) are one
+       block, with no blank line between them. */
+    .term-cat .term-cat-body > .term-lead + .term-lead {
+        margin-top: 0;
+    }
+
+    .term-md-h {
+        color: var(--prompt);
+    }
+
+    .term-md-list {
+        padding: 0;
+        list-style: none;
+    }
+
+    /* A wrapped item lines up under its text, not under its mark. */
+    .term-md-item {
+        padding-left: 2ch;
+        text-indent: -2ch;
+    }
+
+    /* A contact item: no - mark, so no hanging indent; its icon comes before the link, in --accent as
+       on the page, one line high. */
+    .term-md-icon-item {
+        padding-left: 0;
+        text-indent: 0;
+    }
+
+    .term-icon {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        margin-right: 1ch;
+        vertical-align: -0.125em;
+        color: var(--accent);
+    }
+
+    .term-md-code pre {
+        font: inherit;
+        white-space: pre-wrap;
+    }
+
+    .term-cat strong,
+    .term-cat b,
+    .term-cat em,
+    .term-cat i {
+        font-weight: inherit;
+        font-style: inherit;
+    }
+
+    /* The date and the lead-ins: terminal text, one size, in --term-muted (--muted is below 4.5:1 on
+       --surface in the light theme). */
+    .terminal .updated,
+    .terminal .lead-in {
+        color: var(--term-muted);
+        font-size: inherit;
+    }
+
+    /* The navbar: a row of the top-level folders just above the box, like the minimal page's quick
+       links. It sits in the space --term-top leaves, so the box's top stays put on every view. It
+       never meets the controls: the box's right edge, and so the navbar's, keeps 76px clear of the
+       window, beside the stack. The folders are in --dir, as in the terminal; the current one is in
+       --text with an --accent underline. */
+    .term-view {
+        position: relative;
+    }
+
+    /* It spans the box's width: ~/ at the box's left edge, archive/ at its right. */
+    .term-nav {
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        right: 0;
+        margin-bottom: 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.9375rem;
+        font-variant-ligatures: none;
+        line-height: 1.6;
+    }
+
+    .term-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        /* The least space between names: at 601px the row just fits on one line with it. */
+        gap: 0 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .term-nav a {
+        color: var(--dir);
+        text-decoration: none;
+    }
+
+    .term-nav a[aria-current] {
+        color: var(--text);
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+    }
+
+    /* > cd .. : up one level, at the right of the column. --link reaches 4.5:1 on --bg. */
+    .term-up {
+        margin-top: 1.5rem;
+        text-align: right;
+        font-family: var(--font-mono);
+        font-size: 0.9375rem;
+        font-variant-ligatures: none;
+    }
+
+    /* The cursor: a block in --accent that blinks by opacity. */
+    .term-cursor {
+        display: inline-block;
+        width: 1ch;
+        height: 1.2em;
+        margin-left: 1px;
+        vertical-align: text-bottom;
+        background-color: var(--accent);
+    }
+
+    @media (hover: hover) {
+        .term-nav a:not([aria-current]):hover {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+    }
+
+    :root[data-motion="animated"] .term-cursor {
+        animation: term-blink 1s step-end infinite;
+    }
+
+    /* While a command types, the cursor holds still; it blinks again from the next prompt. */
+    :root[data-motion="animated"] .term-cursor.term-cursor-typing {
+        animation: none;
+    }
+
+    /* Terminal motion, animated mode only. Every duration comes from TIMING in terminal.js, through the
+       custom properties terminal.js sets on the view. The box's height follows its content and clips
+       while it moves; the old view fades out on a clear; rows and the navbar fade in. cat's sweep is
+       Web Animations in terminal.js, with its timings in TIMING. */
+    :root[data-motion="animated"] .terminal {
+        transition: height var(--term-resize-ms, 0ms) var(--term-resize-ease, ease-out);
+    }
+
+    :root[data-motion="animated"] .terminal.term-still {
+        transition: none;
+    }
+
+    /* The box always clips, so no text is ever outside it while its height moves, even for the frame
+       between new output and the height that follows it. At rest its height fits its content, so
+       nothing is cut. */
+    :root[data-motion="animated"] .terminal {
+        overflow: hidden;
+    }
+
+    :root[data-motion="animated"] .term-clearing .term-screen,
+    :root[data-motion="animated"] .term-clearing .term-below {
+        opacity: 0;
+        transition: opacity var(--term-clear-ms, 0ms) ease-out;
+    }
+
+    .term-ghost {
+        visibility: hidden;
+    }
+
+    .term-wait {
+        display: none;
+    }
+
+    :root[data-motion="animated"] .term-fade-row {
+        animation: term-row-in var(--term-row-fade, 0ms) ease-out both;
+    }
+
+    :root[data-motion="animated"] .term-nav-enter {
+        animation: term-nav-in var(--term-nav-ms, 0ms) ease-out both;
+    }
+
+    :root[data-motion="animated"] .term-nav-fade {
+        animation: term-row-in var(--term-nav-ms, 0ms) ease-out both;
+    }
+}
+
+@keyframes term-row-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes term-nav-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+@keyframes term-blink {
+    50% {
+        opacity: 0;
+    }
+}
